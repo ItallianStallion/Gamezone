@@ -1,5 +1,4 @@
 import { Controller } from "@hotwired/stimulus"
-import * as bootstrap from "bootstrap"
 
 export default class extends Controller {
   static targets = ["image", "modal"]
@@ -8,6 +7,9 @@ export default class extends Controller {
     const source = event.currentTarget
     this.imageTarget.src = source.dataset.fullImage || source.src
     this.imageTarget.alt = source.alt || ""
-    bootstrap.Modal.getOrCreateInstance(this.modalTarget).show()
+
+    // Bootstrap підключено через importmap як UMD-бандл, тому Modal живе
+    // у window.bootstrap, а не в імпортованому ESM-просторі імен.
+    window.bootstrap.Modal.getOrCreateInstance(this.modalTarget).show()
   }
 }
