@@ -5,12 +5,19 @@
   <li class="breadcrumb-item active"><%= @product.name %></li>
 </ol></nav>
 <div class="row g-4">
-  <div class="col-md-6" data-controller="lightbox">
+  <div class="col-md-6" data-controller="gallery lightbox">
     <% if @product.images.attached? %>
-      <% @product.images.each do |img| %>
-        <%= image_tag url_for(img), class: "product-img mb-2 gz-card zoomable", alt: @product.name,
-                      data: { action: "click->lightbox#open", full_image: url_for(img) } %>
-      <% end %>
+      <% first_image = @product.images.first %>
+      <%= image_tag url_for(first_image), class: "product-img gz-card zoomable", alt: @product.name,
+                    data: { gallery_target: "main", action: "click->lightbox#open",
+                            full_image: url_for(first_image), index: 0 } %>
+      <div class="gz-thumbs <%= "d-none" if @product.images.size == 1 %>">
+        <% @product.images.each_with_index do |img, i| %>
+          <%= image_tag url_for(img), class: "gz-gallery-thumb #{"active" if i.zero?}", alt: @product.name,
+                        data: { gallery_target: "thumb", action: "click->gallery#select",
+                                full_image: url_for(img), index: i } %>
+        <% end %>
+      </div>
     <% else %>
       <div class="product-img placeholder-img gz-card"><span><%= @product.category.name %></span></div>
     <% end %>

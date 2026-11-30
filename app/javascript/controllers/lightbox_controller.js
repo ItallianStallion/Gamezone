@@ -19,8 +19,9 @@ export default class extends Controller {
   }
 
   open(event) {
-    this.photos = Array.from(this.element.querySelectorAll('[data-action*="lightbox#open"]'))
-    this.index = Math.max(0, this.photos.indexOf(event.currentTarget))
+    // Мініатюри містять усі фото товару; головне фото відкриває той самий список
+    this.photos = Array.from(this.element.querySelectorAll('[data-gallery-target="thumb"]'))
+    this.index = Math.max(0, Number(event.currentTarget.dataset.index) || 0)
 
     const many = this.photos.length > 1
     this.prevButtonTarget.hidden = !many

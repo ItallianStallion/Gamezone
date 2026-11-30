@@ -26,6 +26,10 @@ h1,h2,h3,h4,h5,h6,.gz-logo{font-family:"Exo 2","Trebuchet MS",sans-serif;letter-
 .gz-lightbox-prev{left:14px}
 .gz-lightbox-next{right:14px}
 .gz-lightbox-counter{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;padding:4px 12px;border-radius:20px;font-size:.9rem;z-index:2}
+.gz-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gz-gallery-thumb{width:84px;height:63px;object-fit:cover;border:2px solid transparent;border-radius:4px;cursor:pointer;opacity:.75;transition:opacity .15s,border-color .15s}
+.gz-gallery-thumb:hover{opacity:1}
+.gz-gallery-thumb.active{border-color:#3dff9a;opacity:1}
 .admin-thumb{width:100px;height:75px;object-fit:cover;border-radius:4px}
 .placeholder-img{display:flex;align-items:center;justify-content:center;color:var(--gz-muted);font-family:"Exo 2",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
 .pagination{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0}
