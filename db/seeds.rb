@@ -31,8 +31,8 @@ categories = category_names.index_with { |name| Category.find_or_create_by!(name
 subcategory_names = {
   "Клавіатури" => ["Механічні", "Мембранні", "TKL"],
   "Миші"       => ["Бездротові", "Дротові", "Для FPS"],
-  "Гарнітури"  => ["Накладні", "Бездротові гарнітури", "Ігрові"],
-  "Геймпади"   => ["Для PC", "Xbox", "PlayStation"],
+  "Гарнітури"  => ["Накладні", "Бездротові гарнітури", "Ігрові", "Провідні гарнітури"],
+  "Геймпади"   => ["Для PC", "Xbox", "PlayStation", "Для Switch"],
   "Монітори"   => ["144 Гц", "165 Гц", "QHD"],
   "Крісла"     => ["Екошкіра", "Тканина", "З RGB"]
 }
@@ -44,6 +44,9 @@ subcategory_names.each do |parent_name, names|
     subcategories[name] = subcategory
   end
 end
+
+# Прибираємо застарілі однойменні підкатегорії від попередніх версій seed
+Category.where(name: "Дротові").where.not(id: subcategories["Дротові"].id).destroy_all
 
 # Який товар до якої підкатегорії належить
 product_subcategories = {
@@ -64,7 +67,17 @@ product_subcategories = {
   "ASUS ROG Strix XG32VQR"       => "QHD",
   "DXRacer Formula Series"       => "Екошкіра",
   "HyperX Blast Gaming Chair"    => "З RGB",
-  "Secretlab Titan Evo 2022"     => "Тканина"
+  "Secretlab Titan Evo 2022"     => "Тканина",
+  "Keychron K4"                  => "Механічні",
+  "Razer Ornata Chroma"          => "Мембранні",
+  "Logitech MX Master 3S"        => "Бездротові",
+  "Afterglow AGU.1 Wireless"     => "Бездротові гарнітури",
+  "Qcyber Dragon"                => "Ігрові",
+  "Nintendo Switch Pro Controller" => "Для Switch",
+  "Hori Super Famicom Controller" => "Для Switch",
+  "Logitech PC Headset 960 USB"  => "Провідні гарнітури",
+  "Sony PS4 Wireless Headset"    => "Бездротові гарнітури",
+  "Gigabyte AORUS Gaming Chair"  => "Екошкіра"
 }
 
 products = [
@@ -300,6 +313,134 @@ products = [
       "Регулювання" => "4D підлокітники, нахил, поперек",
       "Гарантія" => "60 міс"
     }
+  },
+  {
+    name: "Keychron K4", brand: "Keychron", category: "Клавіатури",
+    price: 3599, stock: 10, image: "keychron-k4.jpg",
+    description: "Компактна 96% механічна клавіатура на 100 клавіш із Bluetooth і USB-C. Hot-swap " \
+                 "перемикачі, RGB-підсвітка та алюмінієва рамка.",
+    specs: {
+      "Тип" => "Механічна, 96%",
+      "Клавіші" => "100, hot-swap",
+      "Перемикачі" => "Gateron Brown",
+      "Підключення" => "Bluetooth 5.1 / USB-C",
+      "Підсвітка" => "RGB"
+    }
+  },
+  {
+    name: "Razer Ornata Chroma", brand: "Razer", category: "Клавіатури",
+    price: 2799, stock: 13, image: "razer-ornata-chroma.jpg",
+    description: "Гібридна клавіатура з м'якими механо-мембранними перемикачами та підсвіткою Razer " \
+                 "Chroma. У комплекті зручна підставка для зап'ястя.",
+    specs: {
+      "Тип" => "Гібридна, full-size",
+      "Перемикачі" => "Razer Mecha-Membrane",
+      "Підключення" => "USB-A",
+      "Підсвітка" => "Razer Chroma RGB",
+      "Додатково" => "Підставка для зап'ястя"
+    }
+  },
+  {
+    name: "Logitech MX Master 3S", brand: "Logitech", category: "Миші",
+    price: 4299, stock: 11, image: "logitech-mx-master-3s.jpg",
+    description: "Ергономічна бездротова миша з сенсором 8K DPI, тихими кліками QuietClick і " \
+                 "підтримкою Logitech Flow. Працює практично на будь-якій поверхні.",
+    specs: {
+      "Сенсор" => "8 000 DPI",
+      "Підключення" => "Bluetooth / Logitech Bolt / USB-C",
+      "Кнопки" => "7",
+      "Автономність" => "до 70 днів",
+      "Особливості" => "Logitech Flow, тихі кліки"
+    }
+  },
+  {
+    name: "Afterglow AGU.1 Wireless", brand: "Afterglow", category: "Гарнітури",
+    price: 2299, stock: 9, image: "afterglow-agu1.jpg",
+    description: "Бездротова ігрова гарнітура для PC та консолей із 40-мм драйверами, знімним " \
+                 "мікрофоном і RGB-підсвіткою. Легка та зручна для тривалих сесій.",
+    specs: {
+      "Тип" => "Накладні, закриті",
+      "Драйвери" => "40 мм",
+      "Підключення" => "2,4 ГГц / 3,5 мм",
+      "Мікрофон" => "Знімний",
+      "Сумісність" => "PC / Xbox / PlayStation"
+    }
+  },
+  {
+    name: "Qcyber Dragon", brand: "Qcyber", category: "Гарнітури",
+    price: 1999, stock: 16, image: "qcyber-dragon.jpg",
+    description: "Ігрова гарнітура з яскравим дизайном і об'ємним звуком. М'які амбушури та " \
+                 "регульоване оголов'я.",
+    specs: {
+      "Тип" => "Накладні, закриті",
+      "Підключення" => "USB / 3,5 мм",
+      "Звук" => "Віртуальний 7.1",
+      "Мікрофон" => "Вбудований",
+      "Підсвітка" => "RGB"
+    }
+  },
+  {
+    name: "Nintendo Switch Pro Controller", brand: "Nintendo", category: "Геймпади",
+    price: 2699, stock: 12, image: "nintendo-switch-pro.jpg",
+    description: "Офіційний бездротовий геймпад для Nintendo Switch із HD-вібрацією, кнопками " \
+                 "amiibo та підтримкою PC.",
+    specs: {
+      "Підключення" => "Bluetooth / USB-C",
+      "Сумісність" => "Nintendo Switch, Windows",
+      "Живлення" => "Вбудований акумулятор",
+      "Особливості" => "HD-вібрація, підтримка amiibo"
+    }
+  },
+  {
+    name: "Hori Super Famicom Controller", brand: "Hori", category: "Геймпади",
+    price: 1499, stock: 14, image: "hori-super-famicom.jpg",
+    description: "Ліцензований геймпад у стилі класичного Super Famicom для Nintendo Switch. " \
+                 "Підключається кабелем і працює без батарейок.",
+    specs: {
+      "Підключення" => "USB",
+      "Сумісність" => "Nintendo Switch",
+      "Живлення" => "Від консолі",
+      "Особливості" => "Класичний дизайн, турбо-режим"
+    }
+  },
+  {
+    name: "Logitech PC Headset 960 USB", brand: "Logitech", category: "Гарнітури",
+    price: 1299, stock: 20, image: "logitech-pc-headset-960.jpg",
+    description: "Проста надійна гарнітура з USB-підключенням і регульованим мікрофоном. " \
+                 "Підходить для дзвінків, навчання та ігор.",
+    specs: {
+      "Тип" => "Накладні",
+      "Підключення" => "USB-A",
+      "Мікрофон" => "Регульований",
+      "Сумісність" => "Windows / macOS",
+      "Додатково" => "Регулятор гучності на кабелі"
+    }
+  },
+  {
+    name: "Sony PS4 Wireless Headset", brand: "Sony", category: "Гарнітури",
+    price: 2499, stock: 8, image: "ps4-headset.jpg",
+    description: "Бездротова гарнітура для PlayStation 4 із віртуальним об'ємним звуком 7.1 і " \
+                 "прихованим мікрофоном. Підходить і для PC.",
+    specs: {
+      "Тип" => "Накладні, закриті",
+      "Підключення" => "USB wireless / 3,5 мм",
+      "Звук" => "Віртуальний 7.1",
+      "Мікрофон" => "Прихований",
+      "Автономність" => "до 12 год"
+    }
+  },
+  {
+    name: "Gigabyte AORUS Gaming Chair", brand: "Gigabyte", category: "Крісла",
+    price: 11999, stock: 5, image: "aorus-chair.jpg",
+    description: "Ігрове крісло AORUS із екошкіри з високою спинкою, підтримкою попереку та " \
+                 "4D-підлокітниками. Яскравий дизайн для геймерського сетапу.",
+    specs: {
+      "Матеріал" => "Екошкіра",
+      "Максимальне навантаження" => "130 кг",
+      "Регулювання" => "4D підлокітники, нахил",
+      "Коліщатка" => "60 мм",
+      "Гарантія" => "24 міс"
+    }
   }
 ]
 
@@ -341,7 +482,12 @@ reviews = [
   [dmytro, "Corsair Void Pro RGB",        4, "Звук об'ємний, мікрофон добре відсікає шум. Амбушури м'які, але літнім часом трохи теплі."],
   [dmytro, "SteelSeries Rival 3",         4, "Легка і точна миша. Для CS2 і Valorant вистачає з головою, софт простий."],
   [dmytro, "ASUS ROG Strix XG32VQR",      5, "Великий, яскравий і швидкий монітор. HDR додає атмосфери, підсвітка Aura Sync синхронізується з іншими пристроями."],
-  [dmytro, "Logitech G Pro TKL",          5, "Компактна, надійна і без зайвого. Перемикачі GX Brown приємні і для ігор, і для набору тексту."]
+  [dmytro, "Logitech G Pro TKL",          5, "Компактна, надійна і без зайвого. Перемикачі GX Brown приємні і для ігор, і для набору тексту."],
+  [buyer,  "Keychron K4",                 4, "Чудова компактна клавіатура: 96% формат економить місце, а hot-swap дозволяє міняти перемикачі."],
+  [buyer,  "Logitech MX Master 3S",       5, "Бра для роботи й ігор одночасно. Тиші кліки приємні, колесо швидко гортає довгі сторінки."],
+  [olena,  "Afterglow AGU.1 Wireless",    4, "Легка гарнітура, мікрофон знімається. Підключила до PC і консолі — працює без налаштувань."],
+  [andrii, "Nintendo Switch Pro Controller", 5, "Оригінальний геймпад: зручно лежить у руках, HD-вібрація і підтримка amiibo. На PC теж працює."],
+  [dmytro, "Gigabyte AORUS Gaming Chair", 4, "Хороша збірка і зручні 4D-підлокітники. Виглядає ефектно у сетапі з підсвіткою."]
 ]
 
 reviews.each do |user, product_name, rating, body|

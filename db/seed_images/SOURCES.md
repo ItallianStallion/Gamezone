@@ -25,3 +25,13 @@
 | dxracer-formula.jpg | DXRacer Formula Series | [File:Gaming chair.jpg](https://commons.wikimedia.org/wiki/File:Gaming_chair.jpg) |
 | hyperx-blast-chair.jpg | HyperX Blast Gaming Chair | [File:HyperX RGB Chair at HP Taiwan Information Technology booth 20230205.jpg](https://commons.wikimedia.org/wiki/File:HyperX_RGB_Chair_at_HP_Taiwan_Information_Technology_booth_20230205.jpg) |
 | secretlab-titan-evo.jpg | Secretlab Titan Evo 2022 | [File:Gaming chair 1.jpg](https://commons.wikimedia.org/wiki/File:Gaming_chair_1.jpg) |
+| keychron-k4.jpg | Keychron K4 | [File:Keychron K4 mechanical keyboard.jpg](https://commons.wikimedia.org/wiki/File:Keychron_K4_mechanical_keyboard.jpg) |
+| razer-ornata-chroma.jpg | Razer Ornata Chroma | [File:Razer Ornata Chroma 1 2017-03-13.jpg](https://commons.wikimedia.org/wiki/File:Razer_Ornata_Chroma_1_2017-03-13.jpg) |
+| logitech-mx-master-3s.jpg | Logitech MX Master 3S | [File:Logitech MX Master 3S HS12.jpg](https://commons.wikimedia.org/wiki/File:Logitech_MX_Master_3S_HS12.jpg) |
+| afterglow-agu1.jpg | Afterglow AGU.1 Wireless | [File:Afterglow AGU.1 Wireless Headphones.jpg](https://commons.wikimedia.org/wiki/File:Afterglow_AGU.1_Wireless_Headphones.jpg) |
+| qcyber-dragon.jpg | Qcyber Dragon | [File:Qcyber Dragon.jpg](https://commons.wikimedia.org/wiki/File:Qcyber_Dragon.jpg) |
+| nintendo-switch-pro.jpg | Nintendo Switch Pro Controller | [File:Nintendo-Switch-Pro-Controller-FL.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Pro-Controller-FL.jpg) |
+| hori-super-famicom.jpg | Hori Super Famicom Controller | [File:Super Famicom controller for Nintendo Switch (48792956192).jpg](https://commons.wikimedia.org/wiki/File:Super_Famicom_controller_for_Nintendo_Switch_(48792956192).jpg) |
+| logitech-pc-headset-960.jpg | Logitech PC Headset 960 USB | [File:Logitech PC Headset 960 USB A-00011 (23636247524).jpg](https://commons.wikimedia.org/wiki/File:Logitech_PC_Headset_960_USB_A-00011_(23636247524).jpg) |
+| ps4-headset.jpg | Sony PS4 Wireless Headset | [File:PS4-Headset.jpg](https://commons.wikimedia.org/wiki/File:PS4-Headset.jpg) |
+| aorus-chair.jpg | Gigabyte AORUS Gaming Chair | [File:Aorus gaming chair on the stage 20230205.jpg](https://commons.wikimedia.org/wiki/File:Aorus_gaming_chair_on_the_stage_20230205.jpg) |
