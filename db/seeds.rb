@@ -343,6 +343,7 @@ products = [
   {
     name: "Logitech MX Master 3S", brand: "Logitech", category: "Миші",
     price: 4299, stock: 11, image: "logitech-mx-master-3s.jpg",
+    images: ["logitech-mx-master-3s.jpg", "logitech-mx-master-3s-angle.jpg"],
     description: "Ергономічна бездротова миша з сенсором 8K DPI, тихими кліками QuietClick і " \
                  "підтримкою Logitech Flow. Працює практично на будь-якій поверхні.",
     specs: {
@@ -456,10 +457,14 @@ products.each do |data|
   )
   product.save!
 
-  image_path = Rails.root.join("db", "seed_images", data[:image])
-  if File.exist?(image_path) && !product.images.attached?
+  Array(data[:images] || data[:image]).each do |file_name|
+    next if product.images.blobs.exists?(filename: file_name)
+
+    image_path = Rails.root.join("db", "seed_images", file_name)
+    next unless File.exist?(image_path)
+
     File.open(image_path, "rb") do |io|
-      product.images.attach(io: io, filename: data[:image], content_type: "image/jpeg")
+      product.images.attach(io: io, filename: file_name, content_type: "image/jpeg")
     end
   end
 end

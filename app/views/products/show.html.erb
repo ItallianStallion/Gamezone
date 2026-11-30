@@ -20,8 +20,13 @@
          data-lightbox-target="modal">
       <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content bg-transparent border-0">
-          <div class="modal-body p-0 text-center">
+          <div class="modal-body p-0 text-center position-relative">
             <img data-lightbox-target="image" class="img-fluid gz-lightbox-img" alt="">
+            <button type="button" class="gz-lightbox-nav gz-lightbox-prev" aria-label="Попереднє фото"
+                    data-lightbox-target="prevButton" data-action="click->lightbox#previous">‹</button>
+            <button type="button" class="gz-lightbox-nav gz-lightbox-next" aria-label="Наступне фото"
+                    data-lightbox-target="nextButton" data-action="click->lightbox#next">›</button>
+            <span class="gz-lightbox-counter" data-lightbox-target="counter"></span>
           </div>
         </div>
       </div>

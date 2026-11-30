@@ -28,6 +28,7 @@
 | keychron-k4.jpg | Keychron K4 | [File:Keychron K4 mechanical keyboard.jpg](https://commons.wikimedia.org/wiki/File:Keychron_K4_mechanical_keyboard.jpg) |
 | razer-ornata-chroma.jpg | Razer Ornata Chroma | [File:Razer Ornata Chroma 1 2017-03-13.jpg](https://commons.wikimedia.org/wiki/File:Razer_Ornata_Chroma_1_2017-03-13.jpg) |
 | logitech-mx-master-3s.jpg | Logitech MX Master 3S | [File:Logitech MX Master 3S HS12.jpg](https://commons.wikimedia.org/wiki/File:Logitech_MX_Master_3S_HS12.jpg) |
+| logitech-mx-master-3s-angle.jpg | Logitech MX Master 3S (другий ракурс) | [File:Logitech MX Master 3S HS03.jpg](https://commons.wikimedia.org/wiki/File:Logitech_MX_Master_3S_HS03.jpg) |
 | afterglow-agu1.jpg | Afterglow AGU.1 Wireless | [File:Afterglow AGU.1 Wireless Headphones.jpg](https://commons.wikimedia.org/wiki/File:Afterglow_AGU.1_Wireless_Headphones.jpg) |
 | qcyber-dragon.jpg | Qcyber Dragon | [File:Qcyber Dragon.jpg](https://commons.wikimedia.org/wiki/File:Qcyber_Dragon.jpg) |
 | nintendo-switch-pro.jpg | Nintendo Switch Pro Controller | [File:Nintendo-Switch-Pro-Controller-FL.jpg](https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Pro-Controller-FL.jpg) |
