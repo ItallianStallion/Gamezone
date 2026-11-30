@@ -27,6 +27,46 @@ Product.where(name: "dfdfdsf").find_each(&:destroy)
 category_names = ["Клавіатури", "Миші", "Гарнітури", "Геймпади", "Монітори", "Крісла"]
 categories = category_names.index_with { |name| Category.find_or_create_by!(name: name) }
 
+# Підкатегорії для демонстрації власної логіки (батьківська категорія)
+subcategory_names = {
+  "Клавіатури" => ["Механічні", "Мембранні", "TKL"],
+  "Миші"       => ["Бездротові", "Дротові", "Для FPS"],
+  "Гарнітури"  => ["Накладні", "Бездротові гарнітури", "Ігрові"],
+  "Геймпади"   => ["Для PC", "Xbox", "PlayStation"],
+  "Монітори"   => ["144 Гц", "165 Гц", "QHD"],
+  "Крісла"     => ["Екошкіра", "Тканина", "З RGB"]
+}
+subcategories = {}
+subcategory_names.each do |parent_name, names|
+  parent = categories.fetch(parent_name)
+  names.each do |name|
+    subcategory = Category.find_or_create_by!(name: name, parent: parent)
+    subcategories[name] = subcategory
+  end
+end
+
+# Який товар до якої підкатегорії належить
+product_subcategories = {
+  "Keychron K8 Pro"              => "TKL",
+  "Logitech G Pro TKL"           => "TKL",
+  "Razer BlackWidow V4 X"        => "Механічні",
+  "Logitech G502 X Plus"         => "Бездротові",
+  "Razer DeathAdder V2"          => "Для FPS",
+  "SteelSeries Rival 3"          => "Дротові",
+  "Corsair Void Pro RGB"         => "Бездротові гарнітури",
+  "HyperX Cloud III"             => "Накладні",
+  "SteelSeries Arctis Nova 7"    => "Бездротові гарнітури",
+  "Xbox Wireless Controller"     => "Xbox",
+  "Sony DualSense"               => "PlayStation",
+  "8BitDo Ultimate C"            => "Для PC",
+  "Samsung Odyssey G5 27\""      => "165 Гц",
+  "LG UltraGear 27GN800"         => "144 Гц",
+  "ASUS ROG Strix XG32VQR"       => "QHD",
+  "DXRacer Formula Series"       => "Екошкіра",
+  "HyperX Blast Gaming Chair"    => "З RGB",
+  "Secretlab Titan Evo 2022"     => "Тканина"
+}
+
 products = [
   {
     name: "Keychron K8 Pro", brand: "Keychron", category: "Клавіатури",
@@ -266,7 +306,7 @@ products = [
 products.each do |data|
   product = Product.find_or_initialize_by(name: data[:name])
   product.assign_attributes(
-    category: categories.fetch(data[:category]),
+    category: subcategories[product_subcategories[data[:name]]] || categories.fetch(data[:category]),
     brand: data[:brand],
     price: data[:price],
     stock: data[:stock],
@@ -351,7 +391,7 @@ end
   end
 end
 
-puts "Користувачів: #{User.count}, категорій: #{Category.count}, товарів: #{Product.count}"
+puts "Користувачів: #{User.count}, категорій: #{Category.count} (підкатегорій: #{Category.where.not(parent_id: nil).count}), товарів: #{Product.count}"
 puts "Відгуків: #{Review.count}, замовлень: #{Order.count}, звернень: #{ContactMessage.count}"
 puts "Фото товарів: #{ActiveStorage::Attachment.where(name: 'images').count}"
 puts "Адмін: admin@gamezone.local / gamezone123"

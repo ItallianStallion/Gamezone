@@ -49,7 +49,7 @@ PGHOST=... PGPORT=5432 PGUSER=... PGPASSWORD=... PGDATABASE=gamezone_development
 
 ## Дані та фото
 
-`db/seeds.rb` створює 6 категорій, 18 реальних моделей товарів (Keychron,
+`db/seeds.rb` створює 6 категорій та 18 підкатегорій, 18 реальних моделей товарів (Keychron,
 Logitech, Razer, SteelSeries, Corsair, HyperX, Sony, Microsoft, 8BitDo, Samsung,
 LG, ASUS, DXRacer, Secretlab), 18 відгуків, 3 замовлення та 2 звернення.
 Скрипт ідемпотентний: повторний `db:seed` не створює дублікатів.
