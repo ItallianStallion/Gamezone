@@ -19,6 +19,9 @@ h1,h2,h3,h4,h5,h6,.gz-logo{font-family:"Exo 2","Trebuchet MS",sans-serif;letter-
 .form-control:focus,.form-select:focus{border-color:var(--gz-accent);box-shadow:0 0 0 .2rem rgba(61,255,154,.2)}
 .stars{color:var(--gz-accent);letter-spacing:2px}
 .product-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#0f1320}
+.zoomable{cursor:zoom-in}
+.gz-lightbox-img{max-height:88vh;object-fit:contain;border-radius:4px}
+.admin-thumb{width:100px;height:75px;object-fit:cover;border-radius:4px}
 .placeholder-img{display:flex;align-items:center;justify-content:center;color:var(--gz-muted);font-family:"Exo 2",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
 .pagination{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0}
 .pagination span,.pagination a{display:inline-block;padding:6px 12px;border:1px solid var(--gz-line);border-radius:4px;text-decoration:none}

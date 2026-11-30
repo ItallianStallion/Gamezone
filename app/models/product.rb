@@ -22,7 +22,14 @@ class Product < ApplicationRecord
     end
   end
   scope :by_brand,    ->(b)  { where(brand: b) if b.present? }
-  scope :by_category, ->(id) { where(category_id: id) if id.present? }
+  # Фільтр за категорією включає товари з підкатегорій
+  scope :by_category, ->(id) do
+    if id.present?
+      category = Category.find_by(id: id)
+      ids = category ? category.self_and_descendants.map(&:id) : [id]
+      where(category_id: ids)
+    end
+  end
   scope :price_from,  ->(v)  { where("products.price >= ?", v) if v.present? }
   scope :price_to,    ->(v)  { where("products.price <= ?", v) if v.present? }
 
@@ -36,6 +43,8 @@ class Product < ApplicationRecord
 
   def images_format
     return unless images.attached?
+
+    errors.add(:images, "можна додати не більше 6 фото") if images.size > 6
 
     images.each do |image|
       errors.add(:images, "має бути JPEG, PNG або WebP") unless image.content_type.in?(%w[image/jpeg image/png image/webp])

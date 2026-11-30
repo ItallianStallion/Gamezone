@@ -5,12 +5,27 @@
   <li class="breadcrumb-item active"><%= @product.name %></li>
 </ol></nav>
 <div class="row g-4">
-  <div class="col-md-6">
+  <div class="col-md-6" data-controller="lightbox">
     <% if @product.images.attached? %>
-      <% @product.images.each do |img| %><%= image_tag url_for(img), class: "product-img mb-2 gz-card", alt: @product.name %><% end %>
+      <% @product.images.each do |img| %>
+        <%= image_tag url_for(img), class: "product-img mb-2 gz-card zoomable", alt: @product.name,
+                      data: { action: "click->lightbox#open", full_image: url_for(img) } %>
+      <% end %>
     <% else %>
       <div class="product-img placeholder-img gz-card"><span><%= @product.category.name %></span></div>
     <% end %>
+
+    <%# Клік по фото відкриває його на повний розмір (Bootstrap-модалка) %>
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-label="Фото товару" aria-hidden="true"
+         data-lightbox-target="modal">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-transparent border-0">
+          <div class="modal-body p-0 text-center">
+            <img data-lightbox-target="image" class="img-fluid gz-lightbox-img" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="col-md-6">
     <h1 class="h2"><%= @product.name %></h1>

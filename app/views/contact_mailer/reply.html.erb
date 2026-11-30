@@ -1,0 +1,15 @@
+<p>Добрий день, <%= @message.name %>!</p>
+
+<p>Дякуємо за звернення до GameZone. Відповідаємо на ваше повідомлення
+  «<%= @message.subject %>» від <%= l @message.created_at.to_date %>:</p>
+
+<blockquote style="border-left:3px solid #3dff9a;padding-left:12px;color:#666">
+  <%= simple_format(@message.body) %>
+</blockquote>
+
+<p><strong>Наша відповідь:</strong></p>
+<%= simple_format(@message.reply_text) %>
+
+<p>Якщо у вас залишаться питання — просто відповідьте на цей лист.</p>
+
+<p>З повагою,<br>Команда GameZone</p>

@@ -1,10 +1,25 @@
 <h1 class="h3 mb-3">Звернення</h1>
 <% @messages.each do |m| %>
   <div class="gz-card p-3 mb-2">
-    <div class="d-flex justify-content-between"><strong><%= m.subject %></strong>
-      <%= button_to (m.processed ? "Повернути в роботу" : "Позначити обробленим"), admin_contact_message_path(m), method: :patch, params: { contact_message: { processed: !m.processed } }, class: "btn btn-sm btn-outline-light" %></div>
-    <small class="text-secondary"><%= m.name %> · <%= m.email %> · <%= l m.created_at, format: :short %> · <%= m.processed ? "оброблено" : "нове" %></small>
-    <p class="mb-0 mt-2"><%= m.body %></p>
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <strong><%= m.subject %></strong>
+      <%= button_to (m.processed ? "Повернути в роботу" : "Позначити обробленим"), admin_contact_message_path(m),
+                    method: :patch, params: { contact_message: { processed: !m.processed } },
+                    class: "btn btn-sm btn-outline-light" %>
+    </div>
+    <small class="text-secondary"><%= m.name %> · <%= m.email %> · <%= l m.created_at, format: :short %> ·
+      <%= m.replied_at ? "відповідь надіслано #{l m.replied_at, format: :short}" : (m.processed ? "оброблено" : "нове") %></small>
+    <p class="mb-2 mt-2"><%= m.body %></p>
+
+    <% if m.reply_text.present? %>
+      <div class="alert alert-success py-2 mb-2"><strong>Наша відповідь:</strong> <%= m.reply_text %></div>
+    <% end %>
+
+    <%= form_with url: admin_contact_message_path(m), method: :patch, class: "mt-2" do %>
+      <%= text_area_tag "contact_message[reply_text]", nil, rows: 2, class: "form-control mb-2",
+                        placeholder: "Напишіть відповідь — вона прийде на #{m.email}" %>
+      <%= submit_tag "Надіслати відповідь", class: "btn btn-sm btn-neon" %>
+    <% end %>
   </div>
 <% end %>
 <%= paginate @messages %>
