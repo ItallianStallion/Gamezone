@@ -12,6 +12,12 @@ class ProductsController < ApplicationController
                        .page(params[:page]).per(PER_PAGE)
     @categories = Category.order(:name)
     @brands = Product.where.not(brand: [nil, ""]).distinct.order(:brand).pluck(:brand)
+
+    # Авто-фільтри оновлюють тільки Turbo Frame з результатами —
+    # форма (і поле вводу з фокусом) залишається на сторінці.
+    if request.headers["Turbo-Frame"].present?
+      render partial: "products/results", locals: { products: @products }, layout: false
+    end
   end
 
   def show

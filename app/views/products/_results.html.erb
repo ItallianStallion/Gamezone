@@ -1,0 +1,10 @@
+<turbo-frame id="products_results">
+  <% if products.empty? %>
+    <p class="text-secondary">Нічого не знайдено. Спробуйте змінити фільтри.</p>
+  <% else %>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+      <%= render partial: "card", collection: products, as: :product %>
+    </div>
+    <div class="mt-4 d-flex justify-content-center"><%= paginate products %></div>
+  <% end %>
+</turbo-frame>

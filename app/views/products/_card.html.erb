@@ -1,6 +1,6 @@
 <div class="col">
   <div class="gz-card bk h-100 d-flex flex-column">
-    <%= link_to product_path(product), class: "d-block" do %>
+    <%= link_to product_path(product), class: "d-block", data: { turbo_frame: "_top" } do %>
       <% if product.images.attached? %>
         <%= image_tag url_for(product.images.first), class: "product-img", alt: product.name, loading: "lazy" %>
       <% else %>
@@ -9,12 +9,14 @@
     <% end %>
     <div class="p-3 d-flex flex-column flex-grow-1">
       <small class="text-secondary"><%= product.brand %> · <%= product.category.name %></small>
-      <%= link_to product.name, product_path(product), class: "stretched-link-off fw-semibold text-decoration-none my-1" %>
+      <%= link_to product.name, product_path(product), class: "stretched-link-off fw-semibold text-decoration-none my-1",
+                  data: { turbo_frame: "_top" } %>
       <div class="mb-2"><% if (r = product.average_rating) %><%= stars(r) %> <small class="text-secondary"><%= r %></small><% else %><small class="text-secondary">Ще без оцінок</small><% end %></div>
       <div class="mt-auto d-flex justify-content-between align-items-center">
         <strong><%= money(product.price) %></strong>
         <% if product.stock > 0 %>
-          <%= button_to "До кошика", cart_items_path, params: { product_id: product.id }, class: "btn btn-neon btn-sm" %>
+          <%= button_to "До кошика", cart_items_path, params: { product_id: product.id },
+                        class: "btn btn-neon btn-sm", form: { data: { turbo_frame: "_top" } } %>
         <% else %>
           <span class="badge text-bg-secondary">Немає в наявності</span>
         <% end %>
