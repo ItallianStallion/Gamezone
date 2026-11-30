@@ -1,5 +1,8 @@
 <% content_for :title, "Замовлення ##{@order.id} — GameZone" %>
 <h1 class="h3">Замовлення #<%= @order.id %> <span class="badge text-bg-success fs-6"><%= @order.status %></span></h1>
+<% if @order.user.nil? %>
+  <p class="text-secondary">Покупець (гість): <%= @order.guest_name %> · <%= @order.guest_email %><%= " · #{@order.guest_phone}" if @order.guest_phone.present? %></p>
+<% end %>
 <p class="text-secondary">Доставка: <%= @order.delivery_method %><%= " — #{@order.delivery_address}" if @order.delivery_address.present? %> · Оплата: <%= @order.payment_method %></p>
 <div class="table-responsive"><table class="table">
   <thead><tr><th>Товар</th><th>Ціна</th><th>К-сть</th><th>Сума</th></tr></thead>

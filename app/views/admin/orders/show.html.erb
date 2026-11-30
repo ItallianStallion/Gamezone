@@ -1,4 +1,4 @@
-<h1 class="h3">Замовлення #<%= @order.id %> — <%= @order.user.name %> (<%= @order.user.email %>)</h1>
+<h1 class="h3">Замовлення #<%= @order.id %> — <%= @order.customer_name %> (<%= @order.customer_email %><%= " (гість)" if @order.user.nil? %>)</h1>
 <p class="text-secondary">Доставка: <%= @order.delivery_method %> <%= @order.delivery_address %> · Оплата: <%= @order.payment_method %></p>
 <%= form_with model: [:admin, @order], class: "d-flex gap-2 mb-3" do |f| %>
   <%= f.select :status, Order::STATUSES, {}, class: "form-select w-auto" %>

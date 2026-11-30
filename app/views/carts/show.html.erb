@@ -26,6 +26,7 @@
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
     <%= button_to "Очистити кошик", clear_cart_path, method: :delete, class: "btn btn-outline-light" %>
     <div class="text-end"><div class="fs-4 mb-2">Разом: <strong><%= money(@total) %></strong></div>
-      <%= link_to "Оформити замовлення", new_order_path, class: "btn btn-neon btn-lg" %></div>
+      <%= link_to "Оформити замовлення", new_order_path, class: "btn btn-neon btn-lg" %>
+      <% unless logged_in? %><div class="small text-secondary mt-2">Оформити можна без реєстрації</div><% end %></div>
   </div>
 <% end %>
