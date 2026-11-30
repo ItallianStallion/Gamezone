@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk" data-bs-theme="dark">
+<head>
+  <title><%= content_for(:title) || "GameZone — магазин товарів для геймерів" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "gamezone", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags if respond_to?(:javascript_importmap_tags) %>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg gz-nav sticky-top">
+    <div class="container">
+      <%= link_to "GameZone", root_path, class: "navbar-brand gz-logo" %>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <%= form_with url: products_path, method: :get, class: "d-flex flex-grow-1 my-2 my-lg-0 mx-lg-4" do |f| %>
+          <%= f.search_field :q, value: params[:q], placeholder: "Пошук товарів…", class: "form-control", "aria-label": "Пошук" %>
+          <%= f.submit "Знайти", class: "btn btn-neon ms-2", name: nil %>
+        <% end %>
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><%= link_to "Каталог", products_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Контакти", contacts_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to cart_path, class: "nav-link" do %>Кошик <span class="badge text-bg-success"><%= cart_count %></span><% end %></li>
+          <% if logged_in? %>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><%= current_user.name %></a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><%= link_to "Мої замовлення", orders_path, class: "dropdown-item" %></li>
+                <% if current_user.admin? %><li><%= link_to "Адмін-панель", admin_root_path, class: "dropdown-item" %></li><% end %>
+                <li><hr class="dropdown-divider"></li>
+                <li><%= button_to "Вийти", logout_path, method: :delete, class: "dropdown-item" %></li>
+              </ul>
+            </li>
+          <% else %>
+            <li class="nav-item"><%= link_to "Увійти", login_path, class: "nav-link" %></li>
+            <li class="nav-item"><%= link_to "Реєстрація", signup_path, class: "btn btn-neon btn-sm" %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <%= render "shared/flash" %>
+  <main class="<%= content_for?(:main_class) ? yield(:main_class) : ('container py-4' unless current_page?(root_path)) %>">
+    <%= yield %>
+  </main>
+
+  <footer class="gz-footer mt-5 py-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-3">
+      <span>© <%= Date.current.year %> GameZone</span>
+      <span><%= link_to "Каталог", products_path %> · <%= link_to "Контакти", contacts_path %></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<h1 class="h3 mb-3">Модерація відгуків</h1>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Товар</th><th>Автор</th><th>Оцінка</th><th>Текст</th><th>Видимий</th><th></th></tr></thead><tbody>
+<% @reviews.each do |r| %>
+  <tr><td><%= r.product.name %></td><td><%= r.user.name %></td><td><%= stars(r.rating) %></td><td><%= r.body %></td>
+  <td><%= button_to (r.visible ? "Сховати" : "Показати"), admin_review_path(r), method: :patch, params: { review: { visible: !r.visible } }, class: "btn btn-sm btn-outline-light" %></td>
+  <td><%= button_to "Видалити", admin_review_path(r), method: :delete, class: "btn btn-sm btn-outline-danger" %></td></tr>
+<% end %></tbody></table></div>
+<%= paginate @reviews %>

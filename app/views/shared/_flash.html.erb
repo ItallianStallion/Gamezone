@@ -1,0 +1,7 @@
+<div class="container pt-3">
+  <% { notice: "success", alert: "danger" }.each do |key, kind| %>
+    <% if flash[key].present? %>
+      <div class="alert alert-<%= kind %>" role="alert"><%= flash[key] %></div>
+    <% end %>
+  <% end %>
+</div>

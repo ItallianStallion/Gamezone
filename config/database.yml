@@ -1,0 +1,22 @@
+# PostgreSQL. One database per environment.
+# Override connection settings with PGHOST / PGPORT / PGUSER / PGPASSWORD.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("PGHOST", "127.0.0.1") %>
+  port: <%= ENV.fetch("PGPORT", 5432) %>
+  username: <%= ENV.fetch("PGUSER", "gamezone") %>
+  password: <%= ENV.fetch("PGPASSWORD", "gamezone") %>
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("PGDATABASE", "gamezone_development") %>
+
+test:
+  <<: *default
+  database: <%= ENV.fetch("PGTEST_DATABASE", "gamezone_test") %>
+
+production:
+  <<: *default
+  database: <%= ENV.fetch("PGDATABASE", "gamezone_production") %>

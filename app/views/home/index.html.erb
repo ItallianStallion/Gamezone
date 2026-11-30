@@ -1,0 +1,85 @@
+<% content_for :title, "GameZone — клавіатури, миші, гарнітури, геймпади, монітори та крісла" %>
+<div class="lp">
+<section class="lp-hero"><div class="lp-wrap lp-hero-grid">
+  <div>
+    <span class="lp-tag">Ігрова периферія</span>
+    <h1>Зберіть сетап: від клавіатури до&nbsp;крісла</h1>
+    <p class="lp-lead">Клавіатури, миші, гарнітури, геймпади, монітори та крісла в одному магазині. Шукайте за назвою, фільтруйте за брендом і ціною, читайте відгуки покупців.</p>
+    <div class="lp-cta">
+      <%= link_to "Відкрити каталог", products_path, class: "lp-btn lp-btn-main" %>
+      <% unless logged_in? %><%= link_to "Створити акаунт", signup_path, class: "lp-btn lp-btn-ghost" %><% end %>
+    </div>
+  </div>
+  <figure class="lp-art bk">
+    <svg viewBox="0 0 520 330" role="img" aria-label="Ігрове робоче місце: монітор, клавіатура, миша та гарнітура на столі" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#3dff9a" stroke-width="2.5"><rect x="110" y="28" width="300" height="170" rx="6" fill="#0b0d12"/><path d="M260 198v38M200 236h120"/></g>
+      <g stroke="#252b3a" stroke-width="2"><path d="M130 52h110M130 72h70M130 92h90"/><rect x="130" y="118" width="60" height="58" rx="3"/><rect x="210" y="118" width="60" height="58" rx="3"/><rect x="290" y="118" width="100" height="58" rx="3"/></g>
+      <g stroke="#3dff9a" stroke-width="2.5"><path d="M290 52h100M290 72h60"/></g>
+      <path d="M30 262h460" stroke="#9aa4b8" stroke-width="2.5"/>
+      <g stroke="#3dff9a" stroke-width="2.5">
+        <rect x="120" y="270" width="190" height="42" rx="6" fill="#131722"/>
+        <path d="M136 284h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8m14 0h8M136 298h24m14 0h60m14 0h24"/>
+        <rect x="352" y="268" width="30" height="46" rx="15" fill="#131722"/><path d="M367 268v18M352 286h30"/>
+        <path d="M416 256v-26a30 30 0 0 1 60 0v26"/><rect x="410" y="238" width="14" height="30" rx="5" fill="#131722"/><rect x="468" y="238" width="14" height="30" rx="5" fill="#131722"/>
+      </g>
+    </svg>
+    <figcaption>Ілюстрація: типове ігрове робоче місце</figcaption>
+  </figure>
+</div></section>
+
+<section class="lp-sec"><div class="lp-wrap">
+  <div class="lp-head"><span class="lp-tag">Категорії</span><h2>Шість слотів вашого сетапу</h2></div>
+  <ul class="lp-slots">
+    <% [
+      ["Клавіатури", '<rect x="4" y="12" width="40" height="24" rx="3"/><path d="M11 20h2m6 0h2m6 0h2m6 0h2M13 28h22"/>'],
+      ["Миші", '<rect x="14" y="5" width="20" height="38" rx="10"/><path d="M24 5v15M14 20h20"/>'],
+      ["Гарнітури", '<path d="M9 28v-4a15 15 0 0 1 30 0v4"/><rect x="6" y="26" width="8" height="14" rx="3"/><rect x="34" y="26" width="8" height="14" rx="3"/>'],
+      ["Геймпади", '<path d="M14 14h20c5 0 8 4 9 12l1 7c.5 3-2 5-5 3l-6-6H15l-6 6c-3 2-5.5 0-5-3l1-7c1-8 4-12 9-12z"/><path d="M16 21v6M13 24h6"/><circle cx="31" cy="22" r="1.8"/><circle cx="35" cy="26" r="1.8"/>'],
+      ["Монітори", '<rect x="4" y="8" width="40" height="25" rx="2"/><path d="M24 33v7M15 41h18"/>'],
+      ["Крісла", '<rect x="14" y="3" width="20" height="21" rx="5"/><rect x="11" y="27" width="26" height="6" rx="3"/><path d="M24 33v8M12 43h24"/>']
+    ].each_with_index do |(name, icon), i| %>
+      <% cat = @categories_by_name[name]; target = cat ? products_path(category_id: cat.id) : products_path %>
+      <li><%= link_to target, class: "lp-slot bk" do %>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><%= raw icon %></svg>
+        <span><small>Слот 0<%= i + 1 %></small><strong><%= name %></strong></span>
+      <% end %></li>
+    <% end %>
+  </ul>
+  <p class="lp-note">У кожній категорії: пошук за назвою, фільтри за брендом і діапазоном цін, сортування. На сторінці товару є характеристики, наприклад тип підключення та сумісність.</p>
+</div></section>
+
+<section class="lp-sec"><div class="lp-wrap lp-flow">
+  <div>
+    <div class="lp-head"><span class="lp-tag">Замовлення</span><h2>Від кошика до&nbsp;дверей</h2></div>
+    <ol class="lp-steps">
+      <li><div><h3>Додайте товари в кошик</h3><p>Кошик працює і без реєстрації. Кількість можна змінити, а перевищити залишок на складі система не дасть.</p></div></li>
+      <li><div><h3>Оберіть доставку</h3><p>Самовивіз, кур'єр або відділення. Для двох останніх вкажіть адресу.</p></div></li>
+      <li><div><h3>Оберіть оплату</h3><p>Онлайн або післяплата.</p></div></li>
+      <li><div><h3>Стежте за статусом</h3><p>Усі ваші замовлення зі статусами зібрані в особистому кабінеті.</p></div></li>
+    </ol>
+  </div>
+  <aside class="lp-track bk" aria-labelledby="lp-st">
+    <h3 id="lp-st">Статуси замовлення</h3>
+    <ol><% ["нове", "очікує оплати", "оплачене", "відправлене", "виконане"].each do |s| %><li><%= s %></li><% end %></ol>
+    <p>Замовлення також може бути скасоване.</p>
+  </aside>
+</div></section>
+
+<section class="lp-sec"><div class="lp-wrap">
+  <div class="lp-head"><span class="lp-tag">Умови</span><h2>Доставка, оплата та&nbsp;відгуки</h2></div>
+  <div class="lp-pair">
+    <div class="lp-panel bk"><h3>Доставка й оплата</h3>
+      <ul class="lp-chips"><li>Самовивіз</li><li>Кур'єр</li><li>Відділення</li></ul>
+      <ul class="lp-chips"><li>Онлайн</li><li>Післяплата</li></ul>
+      <p>Спосіб доставки та оплати обирається під час оформлення замовлення.</p></div>
+    <div class="lp-panel bk"><h3>Відгуки покупців</h3>
+      <div class="lp-stars" aria-label="Оцінка за шкалою від 1 до 5"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg></div>
+      <p>Зареєстровані покупці оцінюють товар від 1 до 5 і залишають коментар, по одному відгуку на товар. Середню оцінку видно на сторінці товару.</p></div>
+  </div>
+</div></section>
+
+<section class="lp-sec"><div class="lp-wrap"><div class="lp-final bk">
+  <div><h2>Почніть із каталогу</h2><p class="lp-muted">Питання до магазину? Напишіть через форму зворотного зв'язку.</p></div>
+  <div class="lp-cta"><%= link_to "Відкрити каталог", products_path, class: "lp-btn lp-btn-main" %><%= link_to "Написати нам", contacts_path, class: "lp-btn lp-btn-ghost" %></div>
+</div></div></section>
+</div>

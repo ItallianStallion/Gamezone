@@ -1,0 +1,8 @@
+<div class="d-flex justify-content-between mb-3"><h1 class="h3">Товари</h1><%= link_to "Додати", new_admin_product_path, class: "btn btn-neon" %></div>
+<div class="table-responsive"><table class="table"><thead><tr><th>Назва</th><th>Категорія</th><th>Ціна</th><th>Залишок</th><th></th></tr></thead><tbody>
+<% @products.each do |p| %>
+  <tr><td><%= p.name %></td><td><%= p.category.name %></td><td><%= money(p.price) %></td><td><%= p.stock %></td>
+  <td class="text-end text-nowrap"><%= link_to "Змінити", edit_admin_product_path(p), class: "btn btn-sm btn-outline-light" %>
+    <%= button_to "Видалити", admin_product_path(p), method: :delete, class: "btn btn-sm btn-outline-danger", form: { class: "d-inline", data: { turbo_confirm: "Видалити товар?" } } %></td></tr>
+<% end %></tbody></table></div>
+<%= paginate @products %>

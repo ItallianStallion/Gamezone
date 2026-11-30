@@ -1,0 +1,10 @@
+<h1 class="h3 mb-3">Звернення</h1>
+<% @messages.each do |m| %>
+  <div class="gz-card p-3 mb-2">
+    <div class="d-flex justify-content-between"><strong><%= m.subject %></strong>
+      <%= button_to (m.processed ? "Повернути в роботу" : "Позначити обробленим"), admin_contact_message_path(m), method: :patch, params: { contact_message: { processed: !m.processed } }, class: "btn btn-sm btn-outline-light" %></div>
+    <small class="text-secondary"><%= m.name %> · <%= m.email %> · <%= l m.created_at, format: :short %> · <%= m.processed ? "оброблено" : "нове" %></small>
+    <p class="mb-0 mt-2"><%= m.body %></p>
+  </div>
+<% end %>
+<%= paginate @messages %>

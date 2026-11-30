@@ -1,0 +1,10 @@
+<h1 class="h3">Замовлення #<%= @order.id %> — <%= @order.user.name %> (<%= @order.user.email %>)</h1>
+<p class="text-secondary">Доставка: <%= @order.delivery_method %> <%= @order.delivery_address %> · Оплата: <%= @order.payment_method %></p>
+<%= form_with model: [:admin, @order], class: "d-flex gap-2 mb-3" do |f| %>
+  <%= f.select :status, Order::STATUSES, {}, class: "form-select w-auto" %>
+  <%= f.submit "Змінити статус", class: "btn btn-neon" %>
+<% end %>
+<table class="table"><thead><tr><th>Товар</th><th>Ціна</th><th>К-сть</th><th>Сума</th></tr></thead><tbody>
+<% @order.order_items.each do |it| %><tr><td><%= it.product_name %></td><td><%= money(it.unit_price) %></td><td><%= it.quantity %></td><td><%= money(it.subtotal) %></td></tr><% end %>
+</tbody><tfoot><tr><th colspan="3" class="text-end">Разом</th><th><%= money(@order.total) %></th></tr></tfoot></table>
+<%= link_to "← Усі замовлення", admin_orders_path %>

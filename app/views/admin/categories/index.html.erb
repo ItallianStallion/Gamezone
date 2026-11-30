@@ -1,0 +1,7 @@
+<div class="d-flex justify-content-between mb-3"><h1 class="h3">Категорії</h1><%= link_to "Додати", new_admin_category_path, class: "btn btn-neon" %></div>
+<table class="table"><thead><tr><th>Назва</th><th>Батьківська</th><th></th></tr></thead><tbody>
+<% @categories.each do |c| %>
+  <tr><td><%= c.name %></td><td><%= c.parent&.name %></td>
+  <td class="text-end"><%= link_to "Змінити", edit_admin_category_path(c), class: "btn btn-sm btn-outline-light" %>
+    <%= button_to "Видалити", admin_category_path(c), method: :delete, class: "btn btn-sm btn-outline-danger", form: { class: "d-inline", data: { turbo_confirm: "Видалити категорію?" } } %></td></tr>
+<% end %></tbody></table>

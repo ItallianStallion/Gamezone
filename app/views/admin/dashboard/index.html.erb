@@ -1,0 +1,6 @@
+<h1 class="h3 mb-3">Панель керування</h1>
+<div class="row g-3">
+  <% @stats.each do |label, value| %>
+    <div class="col-6 col-lg-3"><div class="gz-card bk p-3"><div class="text-secondary"><%= label %></div><div class="display-6"><%= value %></div></div></div>
+  <% end %>
+</div>

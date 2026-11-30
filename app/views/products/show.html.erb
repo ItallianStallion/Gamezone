@@ -1,0 +1,55 @@
+<% content_for :title, "#{@product.name} — GameZone" %>
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><%= link_to "Каталог", products_path %></li>
+  <li class="breadcrumb-item"><%= link_to @product.category.name, products_path(category_id: @product.category_id) %></li>
+  <li class="breadcrumb-item active"><%= @product.name %></li>
+</ol></nav>
+<div class="row g-4">
+  <div class="col-md-6">
+    <% if @product.images.attached? %>
+      <% @product.images.each do |img| %><%= image_tag url_for(img), class: "product-img mb-2 gz-card", alt: @product.name %><% end %>
+    <% else %>
+      <div class="product-img placeholder-img gz-card"><span><%= @product.category.name %></span></div>
+    <% end %>
+  </div>
+  <div class="col-md-6">
+    <h1 class="h2"><%= @product.name %></h1>
+    <p class="text-secondary mb-1"><%= @product.brand %></p>
+    <p><% if (r = @product.average_rating) %><%= stars(r) %> <%= r %> (<%= @reviews.size %>)<% else %><span class="text-secondary">Ще без оцінок</span><% end %></p>
+    <p class="display-6 fw-bold"><%= money(@product.price) %></p>
+    <p><%= @product.stock > 0 ? "В наявності: #{@product.stock} шт." : "Немає в наявності" %></p>
+    <% if @product.stock > 0 %><%= button_to "Додати до кошика", cart_items_path, params: { product_id: @product.id }, class: "btn btn-neon btn-lg" %><% end %>
+    <p class="mt-4"><%= simple_format(@product.description) %></p>
+    <% if @product.specs.present? %>
+      <h2 class="h5 mt-4">Характеристики</h2>
+      <table class="table"><tbody>
+        <% @product.specs.each do |k, v| %><tr><th scope="row" class="w-50"><%= k %></th><td><%= v %></td></tr><% end %>
+      </tbody></table>
+    <% end %>
+  </div>
+</div>
+
+<section class="mt-5">
+  <h2 class="h4">Відгуки</h2>
+  <% if @reviews.empty? %><p class="text-secondary">Відгуків ще немає.</p><% end %>
+  <% @reviews.each do |rv| %>
+    <div class="gz-card p-3 mb-2">
+      <div><strong><%= rv.user.name %></strong> <%= stars(rv.rating) %> <small class="text-secondary"><%= l rv.created_at.to_date %></small></div>
+      <p class="mb-0 mt-1"><%= rv.body %></p>
+    </div>
+  <% end %>
+
+  <% if !logged_in? %>
+    <p class="mt-3"><%= link_to "Увійдіть", login_path %>, щоб залишити відгук.</p>
+  <% elsif @already_reviewed %>
+    <p class="mt-3 text-secondary">Ви вже залишили відгук на цей товар.</p>
+  <% else %>
+    <%= form_with model: @review, url: product_reviews_path(@product), class: "gz-card p-3 mt-3" do |f| %>
+      <h3 class="h6">Ваш відгук</h3>
+      <div class="mb-2"><%= f.label :rating, "Оцінка", class: "form-label" %>
+        <%= f.select :rating, (1..5).map { |i| ["#{i} ★", i] }, {}, class: "form-select w-auto" %></div>
+      <div class="mb-2"><%= f.label :body, "Коментар", class: "form-label" %><%= f.text_area :body, rows: 3, class: "form-control" %></div>
+      <%= f.submit "Надіслати відгук", class: "btn btn-neon" %>
+    <% end %>
+  <% end %>
+</section>

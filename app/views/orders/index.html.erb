@@ -1,0 +1,9 @@
+<% content_for :title, "Мої замовлення — GameZone" %>
+<h1 class="h3 mb-3">Мої замовлення</h1>
+<% if @orders.empty? %><p class="text-secondary">Замовлень ще немає.</p><% else %>
+<div class="table-responsive"><table class="table">
+  <thead><tr><th>№</th><th>Дата</th><th>Статус</th><th>Сума</th><th></th></tr></thead>
+  <tbody><% @orders.each do |o| %>
+    <tr><td>#<%= o.id %></td><td><%= l o.created_at, format: :short %></td><td><span class="badge text-bg-success"><%= o.status %></span></td><td><%= money(o.total) %></td><td><%= link_to "Деталі", order_path(o) %></td></tr>
+  <% end %></tbody></table></div>
+<% end %>

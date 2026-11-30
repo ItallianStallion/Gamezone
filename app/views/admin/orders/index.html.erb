@@ -1,0 +1,6 @@
+<h1 class="h3 mb-3">Замовлення</h1>
+<div class="table-responsive"><table class="table"><thead><tr><th>№</th><th>Клієнт</th><th>Статус</th><th>Сума</th><th></th></tr></thead><tbody>
+<% @orders.each do |o| %>
+  <tr><td>#<%= o.id %></td><td><%= o.user.name %></td><td><%= o.status %></td><td><%= money(o.total) %></td><td><%= link_to "Відкрити", admin_order_path(o) %></td></tr>
+<% end %></tbody></table></div>
+<%= paginate @orders %>

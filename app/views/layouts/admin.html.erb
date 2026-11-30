@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk" data-bs-theme="dark">
+<head>
+  <title>GameZone — адмін-панель</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "gamezone", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags if respond_to?(:javascript_importmap_tags) %>
+</head>
+<body>
+  <nav class="navbar navbar-expand gz-nav">
+    <div class="container">
+      <%= link_to "GameZone · адмін", admin_root_path, class: "navbar-brand gz-logo" %>
+      <ul class="navbar-nav flex-wrap me-auto">
+        <li class="nav-item"><%= link_to "Категорії", admin_categories_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Товари", admin_products_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Замовлення", admin_orders_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Відгуки", admin_reviews_path, class: "nav-link" %></li>
+        <li class="nav-item"><%= link_to "Звернення", admin_contact_messages_path, class: "nav-link" %></li>
+      </ul>
+      <%= link_to "На сайт", root_path, class: "btn btn-sm btn-outline-light" %>
+    </div>
+  </nav>
+  <%= render "shared/flash" %>
+  <main class="container py-4"><%= yield %></main>
+</body>
+</html>

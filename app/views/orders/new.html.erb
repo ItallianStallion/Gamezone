@@ -1,0 +1,25 @@
+<% content_for :title, "Оформлення замовлення — GameZone" %>
+<h1 class="h3 mb-3">Оформлення замовлення</h1>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <%= form_with model: @order, url: orders_path, class: "gz-card bk p-3" do |f| %>
+      <%= render "shared/errors", record: @order %>
+      <div class="mb-3"><%= f.label :delivery_method, "Спосіб доставки", class: "form-label" %>
+        <%= f.select :delivery_method, Order::DELIVERY.map { |d| [d.capitalize, d] }, {}, class: "form-select" %></div>
+      <div class="mb-3"><%= f.label :delivery_address, "Адреса / відділення (для кур'єра та відділення)", class: "form-label" %>
+        <%= f.text_area :delivery_address, rows: 2, class: "form-control" %></div>
+      <div class="mb-3"><%= f.label :payment_method, "Спосіб оплати", class: "form-label" %>
+        <%= f.select :payment_method, Order::PAYMENT.map { |d| [d.capitalize, d] }, {}, class: "form-select" %></div>
+      <%= f.submit "Підтвердити замовлення", class: "btn btn-neon btn-lg" %>
+    <% end %>
+  </div>
+  <div class="col-lg-5">
+    <div class="gz-card p-3">
+      <h2 class="h5">Ваш кошик</h2>
+      <ul class="list-unstyled mb-2">
+        <% @items.each do |it| %><li class="d-flex justify-content-between"><span><%= it.product.name %> × <%= it.quantity %></span><span><%= money(it.subtotal) %></span></li><% end %>
+      </ul>
+      <hr><div class="d-flex justify-content-between fs-5"><span>Разом</span><strong><%= money(@items.sum(&:subtotal)) %></strong></div>
+    </div>
+  </div>
+</div>
