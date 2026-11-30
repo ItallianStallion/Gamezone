@@ -22,7 +22,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "dashboard#index"
-    resources :categories, :products
+    resources :categories, :products, except: :show   # сторінок show в адмінці немає — редагування через edit
     resources :orders, only: %i[index show update]
     resources :reviews, only: %i[index update destroy]
     resources :contact_messages, only: %i[index update]

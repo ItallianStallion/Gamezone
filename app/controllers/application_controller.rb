@@ -47,4 +47,12 @@ class ApplicationController < ActionController::Base    # [RAILS] CSRF-захи�
       end
     end
   end
+
+  # Гостьові замовлення прив'язуються до акаунта після входу/реєстрації,
+  # інакше reset_session робив би їх недоступними
+  def attach_guest_orders!(user, order_ids)
+    return if order_ids.blank?
+
+    Order.where(id: order_ids, user_id: nil).update_all(user_id: user.id)
+  end
 end
