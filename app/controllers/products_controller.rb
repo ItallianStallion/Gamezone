@@ -38,7 +38,7 @@ class ProductsController < ApplicationController
     @active_filters << { key: "brand", label: "Бренд", value: params[:brand] } if params[:brand].present?
     @active_filters << { key: "price_min", label: "Ціна від", value: "#{params[:price_min]} ₴" } if params[:price_min].present?
     @active_filters << { key: "price_max", label: "Ціна до", value: "#{params[:price_max]} ₴" } if params[:price_max].present?
-    if params[:sort].present?
+    if params[:sort].present? && params[:sort] != "new"
       @active_filters << { key: "sort", label: "Сортування", value: SORT_LABELS.fetch(params[:sort], params[:sort]) }
     end
 

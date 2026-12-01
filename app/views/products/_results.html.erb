@@ -1,4 +1,7 @@
-<turbo-frame id="products_results" data-count="<%= products.total_count %>">
+<turbo-frame id="products_results">
+  <%# Turbo Frame оновлює вміст, але не атрибути frame, тому кількість тримаємо всередині %>
+  <span data-results-count class="d-none"><%= products.total_count %></span>
+
   <% if active_filters.any? %>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
       <span class="text-secondary small">Активні фільтри:</span>

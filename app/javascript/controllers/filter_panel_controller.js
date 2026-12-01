@@ -16,7 +16,7 @@ export default class extends Controller {
 
   updateCount() {
     const frame = document.getElementById("products_results")
-    const count = frame?.dataset.count
+    const count = frame?.querySelector("[data-results-count]")?.textContent.trim()
     if (!count) return
 
     this.countTargets.forEach((element) => { element.textContent = count })
