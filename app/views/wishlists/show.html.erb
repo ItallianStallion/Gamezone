@@ -1,0 +1,38 @@
+<% content_for :title, "Вибране — GameZone" %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">♥ Вибране</h1>
+  <%= link_to "До каталогу", products_path, class: "btn btn-outline-light" %>
+</div>
+
+<% if @products.empty? %>
+  <p class="text-secondary">Список вибраного порожній. <%= link_to "Перейти до каталогу", products_path %>.</p>
+<% else %>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+    <% @products.each do |product| %>
+      <div class="col">
+        <div class="gz-card bk h-100 d-flex flex-column">
+          <%= link_to product_path(product), class: "d-block" do %>
+            <% if product.images.attached? %>
+              <%= image_tag url_for(product.images.first), class: "product-img", alt: product.name, loading: "lazy" %>
+            <% else %>
+              <div class="product-img placeholder-img"><span><%= product.category.name %></span></div>
+            <% end %>
+          <% end %>
+          <div class="p-3 d-flex flex-column flex-grow-1">
+            <small class="text-secondary"><%= product.brand %> · <%= product.category.name %></small>
+            <%= link_to product.name, product_path(product), class: "fw-semibold text-decoration-none my-1" %>
+            <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
+              <strong><%= money(product.price) %></strong>
+              <%= button_to "Прибрати", remove_from_wishlist_path(product), method: :delete,
+                            class: "btn btn-sm btn-outline-danger" %>
+            </div>
+            <% if product.stock > 0 %>
+              <%= button_to "До кошика", cart_items_path, params: { product_id: product.id },
+                            class: "btn btn-neon btn-sm mt-2" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

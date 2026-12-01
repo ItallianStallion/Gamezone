@@ -1,7 +1,20 @@
 class UsersController < ApplicationController
   layout "auth"
 
-  def new = @user = User.new
+  def new
+    @user = User.new
+
+    # Попередньо заповнюємо дані з останнього гостьового замовлення
+    last_guest_order = Order.where(id: Array(session[:guest_order_ids])).order(id: :desc).detect do |order|
+      email = order.customer_email.to_s.downcase
+      email.present? && !User.where("LOWER(email) = ?", email).exists?
+    end
+
+    if last_guest_order
+      @user.name = last_guest_order.customer_name
+      @user.email = last_guest_order.customer_email
+    end
+  end
 
   def create
     # role не входить у permit: самореєстрація завжди створює customer

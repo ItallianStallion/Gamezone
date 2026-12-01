@@ -46,6 +46,14 @@
     <p class="display-6 fw-bold"><%= money(@product.price) %></p>
     <p><%= @product.stock > 0 ? "В наявності: #{@product.stock} шт." : "Немає в наявності" %></p>
     <% if @product.stock > 0 %><%= button_to "Додати до кошика", cart_items_path, params: { product_id: @product.id }, class: "btn btn-neon btn-lg" %><% end %>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <%= button_to (wishlisted?(@product) ? "♥ У вибраному" : "♡ У вибране"),
+                    wishlisted?(@product) ? remove_from_wishlist_path(@product) : add_to_wishlist_path(@product),
+                    method: wishlisted?(@product) ? :delete : :post, class: "btn btn-sm btn-outline-light" %>
+      <%= button_to (compared?(@product) ? "✓ У порівнянні" : "Порівняти"),
+                    compared?(@product) ? remove_from_compare_path(@product) : add_to_compare_path(@product),
+                    method: compared?(@product) ? :delete : :post, class: "btn btn-sm btn-outline-light" %>
+    </div>
     <p class="mt-4"><%= simple_format(@product.description) %></p>
     <% if @product.specs.present? %>
       <h2 class="h5 mt-4">Характеристики</h2>

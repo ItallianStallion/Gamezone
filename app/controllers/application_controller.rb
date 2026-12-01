@@ -1,5 +1,5 @@
 class ApplicationController < ActionController::Base    # [RAILS] CSRF-захист увімкнено
-  helper_method :current_user, :logged_in?, :cart_items, :cart_count
+  helper_method :current_user, :logged_in?, :cart_items, :cart_count, :wishlist_ids, :compare_ids
 
   private
 
@@ -28,6 +28,9 @@ class ApplicationController < ActionController::Base    # [RAILS] CSRF-захи�
   end
 
   def cart_count = cart_items.sum(:quantity)
+
+  def wishlist_ids = session[:wishlist_ids] ||= []
+  def compare_ids  = session[:compare_ids] ||= []
 
   # Після входу гостьовий кошик переноситься в акаунт
   def merge_guest_cart!(user, guest_sid)

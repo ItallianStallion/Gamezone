@@ -8,6 +8,9 @@ module ApplicationHelper
     content_tag(:span, ("★" * n) + ("☆" * (5 - n)), class: "stars", "aria-label": "Оцінка #{rating} з 5")
   end
 
+  def wishlisted?(product) = wishlist_ids.map(&:to_i).include?(product.id)
+  def compared?(product)  = compare_ids.map(&:to_i).include?(product.id)
+
   # Категорії з підкатегоріями для селектів: батьківська + "— дочірня"
   def category_options(exclude_id: nil)
     roots = Category.where(parent_id: nil)

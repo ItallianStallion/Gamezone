@@ -31,7 +31,10 @@
                                  data: { action: "input->auto-submit#submit" } %></div>
           </div>
           <div class="mb-3"><%= f.label :sort, "Сортування", class: "form-label" %>
-            <%= f.select :sort, options_for_select([["Спочатку нові", "new"], ["Ціна: зростання", "price_asc"], ["Ціна: спадання", "price_desc"]], params[:sort]), {},
+            <%= f.select :sort, options_for_select([["Спочатку нові", "new"], ["Ціна: зростання", "price_asc"],
+                                                    ["Ціна: спадання", "price_desc"],
+                                                    ["За рейтингом", "rating"],
+                                                    ["За кількістю відгуків", "reviews"]], params[:sort]), {},
                          { class: "form-select", data: { action: "change->auto-submit#submit" } } %></div>
           <%= link_to "Скинути фільтри", products_path, class: "btn btn-outline-light w-100 mt-2" %>
         <% end %>

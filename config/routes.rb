@@ -10,6 +10,16 @@ Rails.application.routes.draw do
     delete :clear
   end
   resources :cart_items, only: %i[create update destroy]
+
+  get    "wishlist", to: "wishlists#show", as: :wishlist
+  post   "wishlist/:product_id", to: "wishlists#add", as: :add_to_wishlist
+  delete "wishlist/:product_id", to: "wishlists#remove", as: :remove_from_wishlist
+
+  get    "compare", to: "comparisons#show", as: :compare
+  post   "compare/:product_id", to: "comparisons#add", as: :add_to_compare
+  delete "compare/:product_id", to: "comparisons#remove", as: :remove_from_compare
+  delete "compare", to: "comparisons#clear", as: :clear_compare
+
   resources :orders, only: %i[index show new create]
   resources :contact_messages, only: %i[new create]
   get "contacts", to: "contact_messages#new"

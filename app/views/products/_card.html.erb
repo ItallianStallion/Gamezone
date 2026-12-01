@@ -12,6 +12,16 @@
       <%= link_to product.name, product_path(product), class: "stretched-link-off fw-semibold text-decoration-none my-1",
                   data: { turbo_frame: "_top" } %>
       <div class="mb-2"><% if (r = product.average_rating) %><%= stars(r) %> <small class="text-secondary"><%= r %></small><% else %><small class="text-secondary">Ще без оцінок</small><% end %></div>
+      <div class="d-flex gap-1 mb-2">
+        <%= button_to (wishlisted?(product) ? "♥ У вибраному" : "♡ Вибране"),
+                      wishlisted?(product) ? remove_from_wishlist_path(product) : add_to_wishlist_path(product),
+                      method: wishlisted?(product) ? :delete : :post,
+                      class: "btn btn-sm btn-outline-light", title: "Вибране", form: { class: "d-inline" } %>
+        <%= button_to (compared?(product) ? "✓ У порівнянні" : "Порівняти"),
+                      compared?(product) ? remove_from_compare_path(product) : add_to_compare_path(product),
+                      method: compared?(product) ? :delete : :post,
+                      class: "btn btn-sm btn-outline-light", form: { class: "d-inline" } %>
+      </div>
       <div class="mt-auto d-flex justify-content-between align-items-center">
         <strong><%= money(product.price) %></strong>
         <% if product.stock > 0 %>

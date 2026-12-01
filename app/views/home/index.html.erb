@@ -78,6 +78,24 @@
   </div>
 </div></section>
 
+<% if @recently_viewed.any? %>
+<section class="lp-sec"><div class="lp-wrap">
+  <div class="lp-head"><span class="lp-tag">Історія</span><h2>Недавно переглянуті</h2></div>
+  <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3">
+    <% @recently_viewed.each do |product| %>
+      <div class="col"><%= link_to product_path(product), class: "gz-card bk d-block", data: { turbo_frame: "_top" } do %>
+        <% if product.images.attached? %>
+          <%= image_tag url_for(product.images.first), class: "product-img", alt: product.name, loading: "lazy" %>
+        <% else %>
+          <div class="product-img placeholder-img"><span><%= product.category.name %></span></div>
+        <% end %>
+        <div class="p-2 small"><%= product.name %></div>
+      <% end %></div>
+    <% end %>
+  </div>
+</div></section>
+<% end %>
+
 <section class="lp-sec"><div class="lp-wrap"><div class="lp-final bk">
   <div><h2>Почніть із каталогу</h2><p class="lp-muted">Питання до магазину? Напишіть через форму зворотного зв'язку.</p></div>
   <div class="lp-cta"><%= link_to "Відкрити каталог", products_path, class: "lp-btn lp-btn-main" %><%= link_to "Написати нам", contacts_path, class: "lp-btn lp-btn-ghost" %></div>
