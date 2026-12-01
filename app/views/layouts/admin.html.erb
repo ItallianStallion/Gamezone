@@ -17,7 +17,10 @@
 <body>
   <nav class="navbar navbar-expand gz-nav">
     <div class="container">
-      <%= link_to "GameZone · адмін", admin_root_path, class: "navbar-brand gz-logo" %>
+      <%= link_to admin_root_path, class: "navbar-brand gz-logo d-flex align-items-center gap-2" do %>
+        <%= image_tag "/favicon.svg", alt: "", width: 28, height: 28 %>
+        <span>GameZone · адмін</span>
+      <% end %>
       <ul class="navbar-nav flex-wrap me-auto">
         <li class="nav-item"><%= link_to "Категорії", admin_categories_path, class: "nav-link" %></li>
         <li class="nav-item"><%= link_to "Товари", admin_products_path, class: "nav-link" %></li>

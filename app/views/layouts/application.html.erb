@@ -18,7 +18,10 @@
 <body>
   <nav class="navbar navbar-expand-lg gz-nav sticky-top">
     <div class="container">
-      <%= link_to "GameZone", root_path, class: "navbar-brand gz-logo" %>
+      <%= link_to root_path, class: "navbar-brand gz-logo d-flex align-items-center gap-2" do %>
+        <%= image_tag "/favicon.svg", alt: "", width: 28, height: 28 %>
+        <span>GameZone</span>
+      <% end %>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Меню">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -29,8 +32,8 @@
         <% end %>
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
           <li class="nav-item"><%= link_to "Каталог", products_path, class: "nav-link" %></li>
-          <li class="nav-item"><%= link_to wishlist_path, class: "nav-link" do %>♥ Вибране<% if wishlist_ids.any? %> <span class="badge text-bg-success"><%= wishlist_ids.size %></span><% end %><% end %></li>
-          <li class="nav-item"><%= link_to compare_path, class: "nav-link" do %>Порівняння<% if compare_ids.any? %> <span class="badge text-bg-success"><%= compare_ids.size %></span><% end %><% end %></li>
+          <li class="nav-item"><%= link_to wishlist_path, class: "nav-link text-nowrap" do %>♥ Вибране<% if wishlist_ids.any? %> <span class="badge text-bg-success"><%= wishlist_ids.size %></span><% end %><% end %></li>
+          <li class="nav-item"><%= link_to compare_path, class: "nav-link text-nowrap" do %>Порівняння<% if compare_ids.any? %> <span class="badge text-bg-success"><%= compare_ids.size %></span><% end %><% end %></li>
           <li class="nav-item"><%= link_to "Контакти", contacts_path, class: "nav-link" %></li>
           <li class="nav-item"><%= link_to cart_path, class: "nav-link" do %>Кошик <span class="badge text-bg-success"><%= cart_count %></span><% end %></li>
           <% if logged_in? %>
