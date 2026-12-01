@@ -1,7 +1,10 @@
 <% content_for :title, "Каталог — GameZone" %>
+<div data-controller="filter-panel">
 <div class="d-flex justify-content-between align-items-center mb-3">
   <div><h1 class="h3 mb-0">Каталог</h1><small class="text-secondary">Фільтри застосовуються автоматично</small></div>
-  <button class="btn btn-outline-light d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#filters">Фільтри</button>
+  <button class="btn btn-outline-light d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#filters">
+    Фільтри · <span data-filter-panel-target="count"><%= @products.total_count %></span> товарів
+  </button>
 </div>
 <div class="row g-4">
   <div class="col-lg-3">
@@ -12,7 +15,7 @@
       </div>
       <div class="offcanvas-body d-block">
         <%= form_with url: products_path, method: :get, class: "gz-card bk p-3",
-                      data: { controller: "auto-submit", turbo_frame: "products_results" } do |f| %>
+                      data: { controller: "auto-submit", turbo_frame: "products_results", turbo_action: "advance" } do |f| %>
           <div class="mb-3"><%= f.label :q, "Назва", class: "form-label" %>
             <%= f.text_field :q, value: params[:q], class: "form-control",
                              data: { action: "input->auto-submit#submit" } %></div>
@@ -37,11 +40,15 @@
                                                     ["За кількістю відгуків", "reviews"]], params[:sort]), {},
                          { class: "form-select", data: { action: "change->auto-submit#submit" } } %></div>
           <%= link_to "Скинути фільтри", products_path, class: "btn btn-outline-light w-100 mt-2" %>
+          <button type="button" class="btn btn-neon w-100 mt-2" data-bs-dismiss="offcanvas">
+            Показати <span data-filter-panel-target="count"><%= @products.total_count %></span> товарів
+          </button>
         <% end %>
       </div>
     </div>
   </div>
   <div class="col-lg-9">
-    <%= render "products/results", products: @products %>
+    <%= render "products/results", products: @products, active_filters: @active_filters %>
   </div>
+</div>
 </div>

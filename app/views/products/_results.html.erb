@@ -1,4 +1,17 @@
-<turbo-frame id="products_results">
+<turbo-frame id="products_results" data-count="<%= products.total_count %>">
+  <% if active_filters.any? %>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <span class="text-secondary small">Активні фільтри:</span>
+      <% active_filters.each do |chip| %>
+        <%= link_to products_path(params.to_unsafe_h.except("controller", "action", "page", chip[:key])),
+                    class: "badge rounded-pill text-bg-secondary text-decoration-none" do %>
+          <%= chip[:label] %>: <%= chip[:value] %> ×
+        <% end %>
+      <% end %>
+      <%= link_to "Скинути все", products_path, class: "badge rounded-pill text-bg-success text-decoration-none" %>
+    </div>
+  <% end %>
+
   <% if products.empty? %>
     <p class="text-secondary">Нічого не знайдено. Спробуйте змінити фільтри.</p>
   <% else %>
