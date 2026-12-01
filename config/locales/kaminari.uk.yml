@@ -1,0 +1,21 @@
+uk:
+  views:
+    pagination:
+      first: "« Перша"
+      last: "Остання »"
+      previous: "‹ Попередня"
+      next: "Наступна ›"
+      truncate: "…"
+  helpers:
+    page_entries_info:
+      entry:
+        zero: "записів"
+        one: "запис"
+        other: "записів"
+      one_page:
+        display_entries:
+          zero: "Записів не знайдено"
+          one: "Показано <b>1</b> %{entry_name}"
+          other: "Показано <b>усі %{count}</b> %{entry_name}"
+      more_pages:
+        display_entries: "Показано %{entry_name} <b>%{first}–%{last}</b> з <b>%{total}</b>"
