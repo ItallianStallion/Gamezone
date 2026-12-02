@@ -10,14 +10,15 @@ namespace :gamezone do
       files = Array(manifest[product.name])
       next if files.empty?
 
-      # Перевіряємо, чи файл у Active Storage ще існує фізично
-      missing = product.images.blobs.reject { |blob| ActiveStorage::Blob.service.exist?(blob.key) }
-      next if missing.empty?
+      # Якщо хоча б один файл на місці — товар уже нормальний, нічого не чіпаємо
+      has_file = product.images.blobs.any? { |blob| ActiveStorage::Blob.service.exist?(blob.key) }
+      next if has_file
 
-      # delete_all (не destroy_all): файл уже відсутній, purge може зламатися
-      blob_ids = missing.map(&:id)
-      product.images_attachments.where(blob_id: blob_ids).delete_all
-      ActiveStorage::Blob.where(id: blob_ids).delete_all
+      # Видаляємо всі посилання на зниклі файли. Blob-рядки лишаємо сиротами —
+      # так ми не ламаємо зовнішні ключі (fk_rails_c3b3935057).
+      # Прямий SQL-запит, щоб не залежати від кешу асоціації
+      ActiveStorage::Attachment.where(record_type: "Product", record_id: product.id, name: "images").delete_all
+      product.reload  # скинути кеш асоціації, інакше старі attachment можуть повернутися
 
       files.each do |filename|
         path = Rails.root.join("db/seed_images", filename)
