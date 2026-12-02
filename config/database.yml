@@ -1,5 +1,6 @@
 # PostgreSQL. One database per environment.
-# Override connection settings with PGHOST / PGPORT / PGUSER / PGPASSWORD.
+# Locally you can override connection settings with PGHOST / PGPORT / PGUSER / PGPASSWORD.
+# On Render (and other PaaS) DATABASE_URL is used automatically.
 default: &default
   adapter: postgresql
   encoding: unicode
@@ -19,4 +20,8 @@ test:
 
 production:
   <<: *default
+  <% if ENV["DATABASE_URL"].present? %>
+  url: <%= ENV["DATABASE_URL"] %>
+  <% else %>
   database: <%= ENV.fetch("PGDATABASE", "gamezone_production") %>
+  <% end %>

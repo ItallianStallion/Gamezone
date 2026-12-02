@@ -121,6 +121,59 @@ Storage. Джерела та ліцензії — у `db/seed_images/SOURCES.md`
 - Обмеження цілісності PostgreSQL: `CHECK` для цін/кількості/рейтингу, унікальні
   індекси кошика, `jsonb` + GIN-індекс для характеристик.
 
+## Деплой на Render
+
+У репозиторії є готовий `render.yaml` і скрипти `bin/render-build.sh` /
+`bin/render-start.sh`, тому процес такий:
+
+### 1. GitHub
+Створіть порожній репозиторій `gamezone` на GitHub (без README), потім у WSL:
+
+```bash
+cd ~/gamezone-rails-project/gamezone
+git remote add origin https://github.com/<ВАШ_ЛОГІН>/gamezone.git
+git branch -M main
+git push -u origin main
+```
+
+`.gitignore` уже виключає `config/master.key`, `storage/*.sqlite3` і `node_modules`,
+тому секрети й локальна БД не потраплять на GitHub.
+
+### 2. Render
+Варіант А — **Blueprint** (швидше): Dashboard → **New → Blueprint** → вибрати
+репозиторій. Render сам створить PostgreSQL `gamezone-db` і вебсервіс згідно з
+`render.yaml`.
+
+Варіант Б — вручну:
+1. **New → PostgreSQL**: name `gamezone-db`, plan Free, region Frankfurt.
+2. **New → Web Service**: підключити GitHub-репо, Runtime **Ruby**, plan Free.
+   - Build Command: `./bin/render-build.sh`
+   - Start Command: `./bin/render-start.sh`
+   - Health Check Path: `/up`
+3. Environment Variables:
+
+| Змінна | Значення |
+|---|---|
+| `DATABASE_URL` | Internal Database URL зі створеної PostgreSQL (Render підставить сам, якщо зв'язати БД) |
+| `RAILS_ENV` | `production` |
+| `RAILS_SERVE_STATIC_FILES` | `true` |
+| `RAILS_LOG_TO_STDOUT` | `true` |
+| `SECRET_KEY_BASE` | згенерувати локально: `bin/rails secret` |
+| `APP_HOST` | `gamezone.onrender.com` (замінити на реальний URL сервісу) |
+| `SMTP_ADDRESS`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` | якщо потрібна пошта |
+
+`bin/render-start.sh` перед запуском виконує `rails db:migrate`, потім піднімає
+Puma на порту `$PORT`.
+
+### 3. Після деплою
+Відкрийте `https://<service>.onrender.com`. Адмін: `admin@gamezone.local / gamezone123`.
+
+**Важливо для Free-плану:** сервіс засинає після періоду неактивності — перший
+запит може зайняти 30–60 сек. Файли, завантажені через Active Storage у локальну
+папку `storage/`, не зберігаються між рестартами; для продакшену підключіть
+S3/Cloudinary. Пошта без SMTP-змінних тихо не надсилатиметься
+(`raise_delivery_errors = false`).
+
 ## Резервні копії
 
 Перед переходом на PostgreSQL створено бекап робочої версії:
